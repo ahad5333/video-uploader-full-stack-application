@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Video AI Full Stack Application
 
-## Getting Started
+A modern, full-stack video application built with Next.js, featuring user authentication, video uploads, and a TikTok-style vertical video feed.
 
-First, run the development server:
+## 🚀 Technologies Used
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Frontend
+- **[Next.js 16 (App Router)](https://nextjs.org/)**: The React framework for the web, utilizing the latest App Router for routing and layouts.
+- **[React 19](https://react.dev/)**: The library for web and native user interfaces.
+- **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development.
+- **[ImageKit](https://imagekit.io/)**: For handling video uploads, storage, and real-time transformations.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Backend
+- **Next.js API Routes**: Serverless functions for handling API requests.
+- **[MongoDB](https://www.mongodb.com/)**: A document-based database for storing user and video data.
+- **[Mongoose](https://mongoosejs.com/)**: Elegant MongoDB object modeling for Node.js.
+- **[NextAuth.js](https://next-auth.js.org/)**: Authentication solution for Next.js applications (Credentials Provider).
+- **[Zod](https://zod.dev/)**: TypeScript-first schema declaration and validation library.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **User Authentication**: Secure Sign Up and Login functionality using NextAuth.js.
+- **Video Upload**: Seamless video uploading integration with ImageKit.
+- **Vertical Video Feed**: optimized for mobile-style vertical video viewing (1080x1920).
+- **Responsive Design**: Fully responsive UI built with Tailwind CSS.
+- **Database Integration**: Robust data management with MongoDB and Mongoose schemas for Users and Videos.
 
-## Learn More
+## 🛠️ Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+Follow these steps to set up the project locally.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Prerequisites
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Node.js**: Ensure you have Node.js installed (v18+ recommended).
+- **MongoDB**: You need a MongoDB connection string (local or Atlas).
+- **ImageKit Account**: Sign up for ImageKit to get your API keys.
 
-## Deploy on Vercel
+### Installation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository-url>
+    cd video-ai-full-stack-application
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Set up Environment Variables:**
+    Create a `.env` file in the root directory and add the following variables:
+
+    ```env
+    # Database
+    MONGODB_URL=your_mongodb_connection_string
+
+    # Authentication
+    NEXTAUTH_SECRET=your_nextauth_secret
+    NEXTAUTH_URL=http://localhost:3000
+
+    # ImageKit
+    IMAGEKIT_PUBLIC_KEY=your_public_key
+    IMAGEKIT_PRIVATE_KEY=your_private_key
+    IMAGEKIT_URL_ENDPOINT=your_url_endpoint
+    ```
+
+4.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+5.  **Open the app:**
+    Visit [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📂 Project Structure
+
+- **`app/`**: Contains the Next.js App Router pages and API routes.
+    - **`api/`**: Backend API endpoints (Auth, Videos, etc.).
+    - **`components/`**: Reusable React components.
+- **`lib/`**: Utility functions and configurations (Database connection, Auth options).
+- **`models/`**: Mongoose schemas for database models (`User`, `Video`).
+- **`public/`**: Static assets.
+- **`types/`**: TypeScript type definitions.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
